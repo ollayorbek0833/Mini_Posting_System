@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Home</title></head>
+<body>
+  <h1>Posts</h1>
+  <p><a href="{% url 'posts:create' %}">+ Create post</a></p>
+
+  {% if posts %}
+    <ul>
+      {% for p in posts %}
+        <li>
+          <a href="{% url 'posts:detail' p.pk %}">{{ p.title }}</a>
+          <small>— {{ p.created_at }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endif %}
+</body>
+</html>
